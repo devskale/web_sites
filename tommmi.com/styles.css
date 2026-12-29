@@ -271,6 +271,127 @@ body {
 }
 
 
+/* Status Page */
+.status-card {
+    max-width: 560px;
+    text-align: left;
+}
+
+.status-card .header {
+    text-align: center;
+}
+
+.status-card .header h1 {
+    font-size: 2.6rem;
+}
+
+.status-section {
+    margin-top: 28px;
+}
+
+.status-section h2 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+    color: var(--neon-yellow);
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.6);
+    margin: 0 0 12px;
+}
+
+.status-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.status-table td,
+.status-table th {
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    vertical-align: top;
+}
+
+.status-table th {
+    color: var(--neon-blue);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+}
+
+.status-table td:first-child {
+    white-space: nowrap;
+}
+
+.row-ready td {
+    background: rgba(57, 255, 20, 0.08);
+}
+
+.smoke-test {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.75rem;
+    color: var(--neon-green);
+    overflow-x: auto;
+    white-space: pre;
+}
+
+.join-info {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    margin: 8px 0;
+}
+
+.join-info code {
+    background: rgba(0, 243, 255, 0.15);
+    color: var(--neon-blue);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 0.85em;
+}
+
+.next-steps {
+    padding-left: 20px;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.next-steps li {
+    margin-bottom: 6px;
+}
+
+.whitelist-box {
+    background: rgba(57, 255, 20, 0.05);
+    border: 1px solid rgba(57, 255, 20, 0.3);
+    border-radius: 12px;
+    padding: 16px 18px;
+}
+
+.back-btn {
+    margin-top: 30px;
+    justify-content: center;
+}
+
+@media (max-width: 480px) {
+    .status-card {
+        padding: 24px 18px;
+    }
+
+    .status-table td,
+    .status-table th {
+        padding: 6px 6px;
+        font-size: 0.8rem;
+    }
+
+    .smoke-test {
+        font-size: 0.65rem;
+    }
+}
+
 /* Footer Decor */
 .footer-decor {
     margin-top: 30px;

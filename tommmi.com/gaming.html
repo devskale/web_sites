@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOMMMI GAMING 🎮</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Outfit:wght@400;700;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <div class="main-card status-card">
+        <div class="header">
+            <div class="header-text">
+                <h1>TOMMMI GAMING</h1>
+                <p class="status">⛏️ Der Freunde Server · mc.tommmi.com</p>
+                <p class="bio">Der Server wird gerade gebaut! So kommst du bald drauf 👇</p>
+            </div>
+        </div>
+
+        <div class="status-section">
+            <h2>🔑 Erst: Whitelist holen</h2>
+            <p class="join-info">Unser Server hat Whitelist — ohne Freigabe kommst du nicht rein. So bekommst du sie:</p>
+            <ol class="next-steps">
+                <li>WhatsApp an <strong>Tommi</strong> schreiben</li>
+                <li>Dabei schicken: deinen <strong>Gamertag</strong> (Xbox-/Microsoft-Name)</li>
+                <li>Tommi (oder Papa) trägt dich ein — sobald der Server läuft, geht's los ✅</li>
+            </ol>
+            <a href="#" id="wa-whitelist-btn" class="game-btn btn-green back-btn">
+                <span class="icon">💬</span>
+                <span class="label">WhatsApp an Tommi</span>
+            </a>
+        </div>
+
+        <div class="status-section">
+            <h2>💻 So joinst du (PC / Handy / Tablet)</h2>
+            <ol class="next-steps">
+                <li>Minecraft <strong>Bedrock</strong> starten (heißt am PC „Minecraft for Windows“)</li>
+                <li><strong>Spielen</strong> → <strong>Server</strong> → <strong>Server hinzufügen</strong></li>
+                <li>Adresse: <code>mc.tommmi.com</code> / Port <code>19132</code></li>
+                <li>Join — fertig! 🎉</li>
+            </ol>
+            <p class="join-info">💡 Nur <strong>Bedrock Edition</strong> — mit Java kommst du nicht rein.</p>
+        </div>
+
+        <div class="status-section">
+            <h2>🎮 So joinst du (Switch)</h2>
+            <ol class="next-steps">
+                <li>Systemeinstellungen → Internet → DNS-Einstellungen → DNS manuell</li>
+                <li>DNS eintragen: <code>104.238.130.180</code></li>
+                <li>Verbindung testen → Minecraft starten</li>
+                <li>Im Server-Tab: <strong>Der Freunde Server</strong> / <code>mc.tommmi.com</code> / Port <code>19132</code></li>
+                <li>Join! 🎉</li>
+            </ol>
+        </div>
+
+        <div class="status-section">
+            <h2>🕹️ So joinst du (PS4)</h2>
+            <ol class="next-steps">
+                <li>Netzwerk-Einstellungen → DNS manuell</li>
+                <li>DNS eintragen: <code>45.55.68.52</code></li>
+                <li>Minecraft starten → Server-Tab → <code>mc.tommmi.com</code> / Port <code>19132</code></li>
+            </ol>
+        </div>
+
+        <div class="status-section">
+            <h2>⚠️ Wichtig für Konsole</h2>
+            <p class="join-info">🧪 Der Weg für Switch und PS4 wird noch getestet. Stell den DNS erst um, wenn der Server läuft!</p>
+            <table class="status-table">
+                <tr>
+                    <td>Switch</td>
+                    <td>Nintendo Switch Online nötig</td>
+                    <td>Familien-Abo deckt ALLE ab 🏠</td>
+                </tr>
+                <tr>
+                    <td>PS4</td>
+                    <td>PlayStation Plus nötig</td>
+                    <td>—</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="status-section">
+            <h2>ℹ️ Server-Infos</h2>
+            <table class="status-table">
+                <tr>
+                    <td>Server</td>
+                    <td><code>mc.tommmi.com</code></td>
+                </tr>
+                <tr>
+                    <td>Edition</td>
+                    <td>Nur Bedrock</td>
+                </tr>
+                <tr>
+                    <td>Modus</td>
+                    <td>Survival / Normal · frische Welt 🌍</td>
+                </tr>
+                <tr>
+                    <td>Spieler</td>
+                    <td>Tommi + Freunde</td>
+                </tr>
+                <tr>
+                    <td>Admin</td>
+                    <td>Papa (elbabo) 👑 · Tommi</td>
+                </tr>
+            </table>
+        </div>
+
+        <a href="index.html" class="game-btn btn-blue back-btn">
+            <span class="icon">🏠</span>
+            <span class="label">Zurück zur Base</span>
+        </a>
+
+        <div class="footer-decor">
+            GAME OVER? NEVER.
+        </div>
+    </div>
+
+    <script>
+        // Obfuscated WhatsApp number - reveals only on interaction
+        const waWhitelistBtn = document.getElementById('wa-whitelist-btn');
+
+        function revealWhatsApp() {
+            // 43 660 5781119
+            const p1 = '43';
+            const p2 = '660';
+            const p3 = '5781119';
+            waWhitelistBtn.href = 'https://wa.me/' + p1 + p2 + p3 + '?text=' +
+                encodeURIComponent('Hi Tommi! Bitte whitelist mich auf Der Freunde Server 🎮 Mein Gamertag: ');
+            waWhitelistBtn.removeEventListener('mouseover', revealWhatsApp);
+            waWhitelistBtn.removeEventListener('touchstart', revealWhatsApp);
+        }
+
+        waWhitelistBtn.addEventListener('mouseover', revealWhatsApp);
+        waWhitelistBtn.addEventListener('touchstart', revealWhatsApp);
+    </script>
+</body>
+
+</html>

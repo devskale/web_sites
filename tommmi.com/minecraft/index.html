@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Der Freunde Server</title>
+<meta name="description" content="Unsere gemeinsame Bedrock-Welt.">
+<style>
+  :root { --erde: #3b2a1e; --erde-hell: #4d3828; --text: #fbf3e4; --leise: #dcc9ae; --gold: #ffcf4a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--erde); color: var(--text); font: 18px/1.55 ui-rounded, "Nunito", system-ui, sans-serif; }
+  .buehne { position: relative; height: min(68vh, 560px); min-height: 400px; overflow: hidden; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+  .titel { position: absolute; inset: 12% 0 auto; padding: 0 20px; text-align: center; }
+  h1 { margin: 0; font: 900 clamp(2.3rem, 8.5vw, 5.2rem)/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: -.05em; color: #fff; text-shadow: 0 4px 0 #1d2b3a, 0 8px 0 rgba(0,0,0,.25); text-wrap: balance; }
+  .status { display: inline-block; margin: 22px 0 0; padding: 7px 14px; background: #1d2b3a; color: #fff; font-weight: 700; }
+  .status::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 9px; background: var(--gold); }
+  .zeit { position: absolute; right: 14px; bottom: 14px; }
+  button { font: inherit; font-weight: 700; padding: 9px 16px; border: 0; cursor: pointer; background: var(--gold); color: #2b1d10; box-shadow: 0 4px 0 #a87912; }
+  button:active { transform: translateY(3px); box-shadow: 0 1px 0 #a87912; }
+  button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  main { max-width: 780px; margin: 0 auto; padding: 44px 20px 28px; }
+  h2 { margin: 48px 0 14px; font-size: 1.6rem; line-height: 1.2; }
+  h2:first-child { margin-top: 0; }
+  p { margin: 0 0 14px; }
+  .adresse { display: flex; flex-wrap: wrap; gap: 16px 34px; align-items: center; padding: 20px; background: var(--erde-hell); }
+  dl { display: flex; flex-wrap: wrap; gap: 12px 34px; margin: 0; flex: 1; }
+  dt { color: var(--leise); font-size: .9rem; }
+  dd { margin: 0; font: 700 1.25rem ui-monospace, Menlo, Consolas, monospace; }
+  ol { margin: 0; padding-left: 1.4em; }
+  li { margin-bottom: 9px; }
+  .geraete { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 28px 40px; }
+  h3 { margin: 0 0 8px; font-size: 1.15rem; color: var(--gold); }
+  footer { max-width: 780px; margin: 0 auto; padding: 24px 20px 40px; color: var(--leise); font-size: .85rem; }
+</style>
+</head>
+<body>
+<header class="buehne">
+  <canvas id="welt" aria-hidden="true"></canvas>
+  <div class="titel">
+    <h1>Der Freunde Server</h1>
+    <!-- Nach dem Start ändern, z. B. „Online“ -->
+    <p class="status">Wird gerade gebaut</p>
+  </div>
+  <div class="zeit"><button id="zeit" type="button">Nacht machen</button></div>
+</header>
+
+<main>
+  <h2>Eine Welt für uns alle</h2>
+  <p>Überleben, bauen, den Enderdrachen besiegen: Unsere Welt bekommt einen eigenen Server. Sobald er läuft, kannst du rein, wann du willst, auch wenn sonst keiner online ist.</p>
+
+  <h2>Die Adresse</h2>
+  <div class="adresse">
+    <dl>
+      <div><dt>Server</dt><dd id="adr">mc.tommmi.com</dd></div>
+      <div><dt>Port</dt><dd>19132</dd></div>
+      <div><dt>Edition</dt><dd>Bedrock</dd></div>
+    </dl>
+    <button id="kopieren" type="button">Adresse kopieren</button>
+  </div>
+
+  <h2>So kommst du rein</h2>
+  <p>Du brauchst eine Einladung. Schick uns deinen Gamertag, dann tragen wir dich ein.</p>
+  <div class="geraete">
+    <section>
+      <h3>PC, Handy und Tablet</h3>
+      <ol>
+        <li>Minecraft öffnen und auf „Spielen“ gehen.</li>
+        <li>Bei „Server“ einen neuen Server hinzufügen.</li>
+        <li>Adresse und Port von oben eintragen.</li>
+        <li>Speichern und beitreten.</li>
+      </ol>
+    </section>
+    <section>
+      <h3>Switch und PlayStation</h3>
+      <p>Hier kann man keine eigene Adresse eintippen. Wir testen gerade den einfachsten Weg. Die Anleitung kommt hierher, sobald er klappt.</p>
+    </section>
+  </div>
+</main>
+
+<footer>Privater Server unter Freunden. Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden.</footer>
+
+<script>
+  const c = document.getElementById('welt'), x = c.getContext('2d'), B = 8;
+  const stunde = new Date().getHours();
+  let nacht = stunde < 7 || stunde >= 19;
+  const knopf = document.getElementById('zeit');
+  // Fester Zufall, damit die Landschaft bei jedem Zeichnen gleich bleibt
+  const z = (a, b = 0) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
+  const feld = (px, py, f) => { x.fillStyle = f; x.fillRect(px * B, py * B, B, B); };
+
+  function zeichne() {
+    const w = c.clientWidth, h = c.clientHeight;
+    c.width = w; c.height = h;
+    const W = Math.ceil(w / B), H = Math.ceil(h / B);
+    const himmel = nacht ? ['#0d1430', '#18244d', '#27366a'] : ['#4aa3e0', '#6bbbea', '#9ad5f2'];
+    himmel.forEach((f, i) => { x.fillStyle = f; x.fillRect(0, Math.floor(H * i * .25) * B, w, h); });
+    if (nacht) for (let i = 0; i < W / 2; i++) { x.fillStyle = '#dfe7ff'; x.fillRect(Math.floor(z(i, 1) * W) * B, Math.floor(z(i, 2) * H * .55) * B, 3, 3); }
+    // Sonne oder Mond
+    x.fillStyle = nacht ? '#e6ebf5' : '#ffe27a';
+    x.fillRect(Math.floor(W * .86) * B, 3 * B, 6 * B, 6 * B);
+    if (nacht) { x.fillStyle = '#c3cbdc'; x.fillRect((Math.floor(W * .86) + 1) * B, 4 * B, 2 * B, 2 * B); }
+    // Hinterer Hügel
+    for (let i = 0; i < W; i++) {
+      const y = Math.floor(H * .66 + Math.sin(i / 13) * 4 + Math.sin(i / 5) * 1.3);
+      x.fillStyle = nacht ? '#1c3a3a' : '#5ea06a'; x.fillRect(i * B, y * B, B, h);
+    }
+    // Boden
+    const boden = i => Math.floor(H * .8 + Math.sin(i / 17 + 2) * 3);
+    const erde = nacht ? ['#2b1f18', '#33251c'] : ['#6d4a30', '#7b5538'];
+    const gras = nacht ? ['#24552f', '#1f4a29'] : ['#5fae3c', '#54a034'];
+    for (let i = 0; i < W; i++) for (let y = boden(i); y < H; y++) {
+      const t = y - boden(i);
+      feld(i, y, t < 2 ? gras[+(z(i, y) > .5)] : erde[+(z(i, y) > .5)]);
+    }
+    // Bäume
+    for (let i = 5; i < W - 5; i += 15) {
+      const bx = i + Math.floor(z(i, 7) * 6), by = boden(bx), hoch = 4 + Math.floor(z(i, 8) * 3);
+      for (let k = 1; k <= hoch; k++) feld(bx, by - k, nacht ? '#3a281b' : '#75502f');
+      for (let a = -3; a <= 3; a++) for (let b = 0; b < 5; b++)
+        if (!(Math.abs(a) === 3 && (b === 0 || b === 4))) feld(bx + a, by - hoch - b, (nacht ? ['#1a4327', '#163a21'] : ['#3f8a35', '#37792e'])[+(z(bx + a, b) > .5)]);
+    }
+    // Hütte mit beleuchtetem Fenster
+    const hx = Math.floor(W * .5) - 5, hy = Math.min(...Array.from({ length: 11 }, (_, i) => boden(hx + i)));
+    for (let a = 0; a < 11; a++) {
+      for (let y = hy - 6; y < boden(hx + a); y++) feld(hx + a, y, (nacht ? ['#5a4128', '#523a23'] : ['#b98a55', '#ad7f4c'])[y & 1]);
+    }
+    for (let r = 0; r < 4; r++) for (let a = r - 1; a < 12 - r; a++) feld(hx + a, hy - 7 - r, nacht ? '#43271f' : '#8a4a35');
+    for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) { feld(hx + 2 + a, hy - 4 + b, nacht ? '#ffcf4a' : '#bfe6f5'); feld(hx + 7 + a, hy - 4 + b, nacht ? '#ffcf4a' : '#bfe6f5'); }
+    for (let y = hy - 4; y < boden(hx + 5); y++) feld(hx + 5, y, '#4b2f1d');
+    // Übergang in die Erde der Seite
+    x.fillStyle = '#3b2a1e'; x.fillRect(0, h - B, w, B);
+    knopf.textContent = nacht ? 'Tag machen' : 'Nacht machen';
+  }
+  knopf.onclick = () => { nacht = !nacht; zeichne(); };
+  addEventListener('resize', zeichne);
+  zeichne();
+
+  document.getElementById('kopieren').onclick = async e => {
+    const k = e.currentTarget;
+    try { await navigator.clipboard.writeText('mc.tommmi.com'); k.textContent = 'Kopiert'; }
+    catch { getSelection().selectAllChildren(document.getElementById('adr')); k.textContent = 'Markiert, jetzt kopieren'; }
+    setTimeout(() => { k.textContent = 'Adresse kopieren'; }, 2000);
+  };
+</script>
+</body>
+</html>
